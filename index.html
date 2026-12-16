@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dr. Jeremiah Kiiru, PhD in Computing: software engineer, cybersecurity specialist, AI evaluation and digital forensics practitioner, and University of Nairobi lecturer." />
+  <meta name="author" content="Dr. Jeremiah Kiiru" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Jeremiah Kiiru | Software Engineer, Cybersecurity and AI Evaluation" />
+  <meta property="og:description" content="Projects, experience, skills and credentials of Dr. Jeremiah Kiiru." />
+  <meta property="og:url" content="https://dr-jeremiahkiiru.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Dr. Jeremiah Kiiru | Software Engineer, Cybersecurity and AI Evaluation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1528;
+      --panel-2: #121d36;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8edf7;
+      --muted: #9aa6bf;
+      --teal: #5fd3c5;
+      --blue: #7aa7ff;
+      --red: #ff7a7a;
+      --grad: linear-gradient(120deg, #7aa7ff 0%, #5fd3c5 100%);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background-image: radial-gradient(1200px 600px at 10% -10%, rgba(122,167,255,0.12), transparent 60%),
+                        radial-gradient(900px 500px at 100% 0%, rgba(95,211,197,0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img, svg { max-width: 100%; display: block; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+    .muted { color: var(--muted); }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Top bar */
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--grad); z-index: 60; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; background: rgba(7, 11, 20, 0.75); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; color: var(--text); letter-spacing: 0.02em; }
+    .brand span { color: var(--teal); }
+    .topbar nav { display: flex; gap: 22px; }
+    .topbar nav a { color: var(--muted); font-size: 0.9rem; }
+    .topbar nav a:hover { color: var(--text); text-decoration: none; }
+    .topbar .right { display: flex; gap: 10px; align-items: center; }
+
+    /* Side index */
+    .side-index {
+      position: fixed; left: 18px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 8px; z-index: 40; width: 168px;
+    }
+    .side-index a { font-size: 0.84rem; color: var(--muted); display: flex; gap: 10px; align-items: baseline; }
+    .side-index a span { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; opacity: 0.6; }
+    .side-index a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 1400px) { .side-index { display: none; } }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.2rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.92rem; border: 1px solid var(--border); color: var(--text);
+      background: var(--panel-2); transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(95,211,197,0.5); text-decoration: none; }
+    .btn-primary { background: var(--grad); color: #04101a; border: none; }
+    .btn-primary:hover { color: #04101a; }
+
+    /* Hero */
+    .hero { padding: 130px 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; align-items: center; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+    .tagline { margin-top: 16px; font-size: 1.1rem; color: var(--muted); }
+    .lead { margin-top: 20px; font-size: 1.08rem; color: #cdd6e8; max-width: 640px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .photo-wrap { position: relative; justify-self: center; }
+    .photo-wrap::before {
+      content: ""; position: absolute; inset: -14px; border-radius: 50%;
+      background: var(--grad); opacity: 0.25; filter: blur(22px);
+    }
+    .photo { position: relative; width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .stat strong { display: block; font-size: 1.7rem; font-weight: 800; color: var(--text); }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Sections */
+    section.block { padding: 84px 0; border-top: 1px solid var(--border); }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+    .sec-num { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--teal); }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.01em; }
+    .sec-sub { color: var(--muted); max-width: 720px; margin-bottom: 36px; font-size: 1.02rem; }
+    h3 { font-size: 1.12rem; font-weight: 700; }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover { border-color: rgba(95,211,197,0.35); transform: translateY(-2px); }
+    ul.bullets { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+    ul.bullets li { position: relative; padding-left: 18px; color: #c4cde0; font-size: 0.96rem; }
+    ul.bullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      font-size: 0.8rem; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(95,211,197,0.22); background: rgba(95,211,197,0.07); color: #d3efeb;
+    }
+    .chip.blue { border-color: rgba(122,167,255,0.3); background: rgba(122,167,255,0.08); color: #d6e3ff; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
+    .about-grid p { color: #c4cde0; margin-bottom: 16px; font-size: 1.02rem; }
+    .about-grid p:last-child { margin-bottom: 0; }
+    .facts { display: grid; gap: 12px; }
+    .fact { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .fact b { color: var(--text); font-weight: 600; }
+    .fact span { color: var(--muted); font-size: 0.92rem; text-align: right; }
+
+    /* Research and task design */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card .tag { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
+    .card h3 { margin-top: 8px; }
+    .card p { color: #c4cde0; margin-top: 8px; font-size: 0.96rem; }
+
+    /* Projects */
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .proj { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .proj svg { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .proj-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .proj-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .year { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--blue); }
+    .status { font-size: 0.72rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 999px; padding: 2px 9px; }
+    .proj h3 { margin-top: 10px; font-size: 1.12rem; }
+    .proj .role { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .proj ul.bullets li { font-size: 0.92rem; }
+    .proj .links { margin-top: auto; padding-top: 16px; font-size: 0.9rem; }
+
+    /* Preprints */
+    .note { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; background: var(--panel); border: 1px dashed rgba(122,167,255,0.35); border-radius: var(--radius); }
+    .note p { color: #c4cde0; }
+
+    /* Software */
+    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .repo { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .repo h4 { font-size: 0.98rem; font-weight: 600; }
+    .repo p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+    .repo a.go { white-space: nowrap; font-size: 0.88rem; font-weight: 600; }
+    .repo.pending { border-style: dashed; }
+
+    /* Experience */
+    .timeline { display: grid; gap: 18px; position: relative; padding-left: 26px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--blue), var(--teal)); border-radius: 2px; }
+    .job { position: relative; padding: 22px 24px; }
+    .job::before { content: ""; position: absolute; left: -26px; top: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--bg); }
+    .job-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+    .job .org { color: var(--teal); font-weight: 600; }
+    .job .dates { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--muted); }
+    .job h3 { margin-top: 4px; }
+    .job .where { color: var(--muted); font-size: 0.9rem; }
+    /* Skills */
+    .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-card h3 { color: var(--text); }
+    .skill-card .chips { margin-top: 16px; }
+    .skill-card .chip { font-size: 0.82rem; }
+
+    /* Credentials */
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+    .cert strong { font-weight: 600; }
+    .cert span { color: var(--muted); font-size: 0.86rem; white-space: nowrap; }
+
+    /* Education */
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .edu .years { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--blue); }
+    .edu p.school { color: var(--muted); margin-top: 6px; }
+    .edu p.thesis { margin-top: 12px; font-size: 0.92rem; color: #c4cde0; }
+
+    /* Contact */
+    .contact-panel {
+      position: relative; overflow: hidden; border-radius: 22px; padding: 48px;
+      background: linear-gradient(135deg, rgba(122,167,255,0.14), rgba(95,211,197,0.10)), var(--panel);
+      border: 1px solid rgba(95,211,197,0.25);
+    }
+    .contact-panel::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--grad); opacity: 0.12; filter: blur(10px); }
+    .contact-panel h2 { max-width: 720px; }
+    .contact-panel .lead { color: #cdd6e8; margin-top: 14px; max-width: 680px; }
+    .contact-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; position: relative; z-index: 1; }
+    .tile { display: flex; flex-direction: column; gap: 6px; padding: 20px; background: rgba(7,11,20,0.55); border: 1px solid var(--border); border-radius: 14px; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+    .tile:hover { border-color: rgba(95,211,197,0.5); transform: translateY(-2px); text-decoration: none; }
+    .tile small { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+    .tile strong { font-size: 1.02rem; font-weight: 600; word-break: break-all; }
+    .tile em { font-style: normal; font-size: 0.85rem; color: var(--muted); }
+    .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; position: relative; z-index: 1; }
+    .contact-foot { margin-top: 26px; font-size: 0.88rem; color: var(--muted); position: relative; z-index: 1; }
+
+    footer.site-footer { padding: 36px 0 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    footer.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* Scroll reveal (only when JS is on, so content is never hidden without it) */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .proj-grid { grid-template-columns: repeat(2, 1fr); }
+      .edu-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .contact-tiles { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .photo-wrap { order: -1; }
+      .photo { width: 200px; height: 200px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .skill-grid, .repo-grid, .cert-grid { grid-template-columns: 1fr; }
+      .topbar nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .proj-grid, .edu-grid, .grid-3, .contact-tiles { grid-template-columns: 1fr; }
+      .contact-panel { padding: 30px 22px; }
+      .wrap { padding: 0 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#top" class="brand">JK<span>.</span></a>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <a class="btn" href="https://github.com/dr-jeremiahkiiru" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary" href="Jeremiah_Kiiru_CV.pdf" download>CV</a>
+    </div>
+  </header>
+
+  <nav class="side-index" aria-label="Sections">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#research"><span>02</span>Research focus</a>
+    <a href="#task-design"><span>03</span>Task design</a>
+    <a href="#projects"><span>04</span>Projects</a>
+    <a href="#preprints"><span>05</span>Preprints</a>
+    <a href="#software"><span>06</span>Software</a>
+    <a href="#experience"><span>07</span>Experience</a>
+    <a href="#skills"><span>08</span>Skills</a>
+    <a href="#credentials"><span>09</span>Credentials</a>
+    <a href="#education"><span>10</span>Education</a>
+    <a href="#contact"><span>11</span>Contact</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Available for research, teaching and engineering work</p>
+          <h1>Dr. Jeremiah <span class="grad">Kiiru</span></h1>
+          <p class="tagline">Software Engineer &middot; Cybersecurity Specialist &middot; AI Evaluation &amp; Digital Forensics &middot; University Lecturer</p>
+          <p class="lead">I build secure software and investigate the systems that attack it. Over ten years across banking, telecommunications and cloud in Kenya, I have built full-stack security tooling, run penetration tests and forensic investigations, and led quality review of AI systems. I hold a PhD in Computing and now lecture cybersecurity and software engineering at the University of Nairobi.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn" href="Jeremiah_Kiiru_CV.pdf" download>Download CV</a>
+          </div>
+        </div>
+        <div class="photo-wrap reveal">
+          <img class="photo" src="photo.jpg" width="280" height="280" alt="Portrait of Dr. Jeremiah Kiiru" />
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat reveal"><strong>10+</strong><span>years of engineering and security work</span></div>
+          <div class="stat reveal"><strong>PhD</strong><span>Computing, The Cooperative University of Kenya</span></div>
+          <div class="stat reveal"><strong>9</strong><span>projects, from 2015 to 2026</span></div>
+          <div class="stat reveal"><strong>10</strong><span>professional certifications</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+        <div class="about-grid">
+          <div>
+            <p>Software engineer, cybersecurity specialist, and university lecturer with 10+ years of hands-on experience across banking, telecommunications, cloud, and development sectors, backed by a PhD in Computing.</p>
+            <p>Combines strong full-stack engineering (Python, JavaScript, TypeScript, Java, Go; React, Node.js, Django, Flask) with deep security expertise in incident response, digital forensics, cryptanalysis, penetration testing, and threat modeling.</p>
+            <p>Proven record of quality control, rubric-based review, calibration, and mentoring, from leading senior QC for analyst pods to lecturing and supervising graduate research at the University of Nairobi. Reproducible, evidence-driven, and comfortable moving between frontend, backend, cloud, network, and endpoint security.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>Current role</b><span>Lecturer, Cybersecurity &amp; Computer Science</span></div>
+            <div class="fact"><b>Institution</b><span>University of Nairobi, Nairobi</span></div>
+            <div class="fact"><b>Doctorate</b><span>PhD in Computing, 2019 &ndash; 2022</span></div>
+            <div class="fact"><b>Focus</b><span>Security engineering, AI evaluation, digital forensics</span></div>
+            <div class="fact"><b>Based in</b><span>Nairobi, Kenya</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH FOCUS -->
+    <section id="research" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">02</span><h2>Research focus</h2></div>
+        <p class="sec-sub">Four questions I am working on, each tied to a real security problem: how to share detection models without sharing data, how to keep them reliable under attack, whether AI tools in a security team can be trusted, and how to investigate incidents involving AI agents.</p>
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="tag">Federated learning &middot; PhD, 2019&ndash;2022</span>
+            <h3>Can banks share detection models without sharing transaction data?</h3>
+            <p>Federated intrusion detection lets institutions train one model while keeping raw data local. My PhD thesis studied how these models hold up under concept drift and data poisoning.</p>
+            <ul class="bullets">
+              <li>Thesis: Resilient Intrusion Detection Under Concept Drift and Data Poisoning in Federated Learning.</li>
+              <li>Prototype: <a href="https://github.com/dr-jeremiahkiiru/adversarial-resilient-federated-ids" target="_blank" rel="noopener">adversarial-resilient-federated-ids</a>.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Robustness &middot; working draft</span>
+            <h3>Which defences still work in a regulated bank?</h3>
+            <p>Robust aggregation rules such as Krum were designed for controlled settings. The open question is whether they survive non-IID transaction data, drift, and data-residency and audit rules.</p>
+            <ul class="bullets">
+              <li>Systematic review of poisoning, sybil and drift threats written, with an open-problem agenda.</li>
+              <li>Review in the Preprints section.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">AI evaluation &middot; working draft</span>
+            <h3>Do public benchmarks catch the errors that matter to a SOC?</h3>
+            <p>LLMs are being used to write vulnerability summaries, map findings to ATT&amp;CK and suggest fixes. Public benchmarks test general capability, so I am developing a rubric that scores accuracy, safety and actionability in a regulated security team.</p>
+            <ul class="bullets">
+              <li>Evaluation threat taxonomy and reporting checklist written.</li>
+              <li>Review in the Preprints section.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Digital forensics &middot; working draft</span>
+            <h3>What can be recovered when an AI agent is part of an incident?</h3>
+            <p>When an agent reads injected content and then takes an action, investigators must establish what it did, what it was asked to do, and who approved it. I am drafting an artefact framework for enterprise agents, building on recent forensic work on personal AI assistants.</p>
+            <ul class="bullets">
+              <li>Evidence-requirements model and logging checklist written.</li>
+              <li>Review in the Preprints section.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK DESIGN -->
+    <section id="task-design" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Task design</h2></div>
+        <p class="sec-sub">Writing and reviewing engineering problems, rubrics and evaluations, so that work can be scored fairly and consistently.</p>
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="tag">University of Nairobi</span>
+            <h3>Graduate-level engineering problems</h3>
+            <ul class="bullets">
+              <li>Authored graduate-level problems with reference solutions, constraints and failure-mode analyses.</li>
+              <li>Supervise graduate research and give structured feedback on technical work.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Safaricom PLC</span>
+            <h3>Production-grounded engineering tasks</h3>
+            <ul class="bullets">
+              <li>Wrote hard engineering problems with reference solutions drawn from real production systems.</li>
+              <li>Covered frontend and backend integration, API design, and scale constraints.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Equity Bank Kenya</span>
+            <h3>Rubrics, QC and calibration</h3>
+            <ul class="bullets">
+              <li>Served as senior QC reviewer for a pod of junior analysts, scoring a defined sample per cycle against the rubric.</li>
+              <li>Ran calibration sessions to keep labelling of complex cybersecurity cases consistent across the team.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">USAID Kenya</span>
+            <h3>Capacity building</h3>
+            <ul class="bullets">
+              <li>Delivered workshops on security fundamentals and digital forensics for partner organisations.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">04</span><h2>Projects</h2></div>
+        <p class="sec-sub">Nine projects from 2015 to 2026. Each card links to its repository on GitHub where one is public; the 2026 contamination-resistant benchmark is still in preparation.</p>
+        <div class="proj-grid">
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Federated nodes with one poisoned client flagged">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <g stroke="#5fd3c5" stroke-opacity="0.45" stroke-width="1.5">
+                <line x1="160" y1="90" x2="92" y2="46"/><line x1="160" y1="90" x2="228" y2="46"/>
+                <line x1="160" y1="90" x2="66" y2="112"/><line x1="160" y1="90" x2="254" y2="112"/>
+                <line x1="160" y1="90" x2="160" y2="146"/>
+              </g>
+              <circle cx="160" cy="90" r="20" fill="#7aa7ff"/>
+              <text x="160" y="94" font-size="10" text-anchor="middle" fill="#04101a" font-family="Inter,sans-serif" font-weight="700">GLOBAL</text>
+              <circle cx="92" cy="46" r="11" fill="#1d2f55" stroke="#5fd3c5" stroke-width="2"/>
+              <circle cx="228" cy="46" r="11" fill="#1d2f55" stroke="#5fd3c5" stroke-width="2"/>
+              <circle cx="66" cy="112" r="11" fill="#1d2f55" stroke="#5fd3c5" stroke-width="2"/>
+              <circle cx="254" cy="112" r="11" fill="#1d2f55" stroke="#ff7a7a" stroke-width="2"/>
+              <circle cx="160" cy="146" r="11" fill="#1d2f55" stroke="#5fd3c5" stroke-width="2"/>
+              <text x="254" y="80" font-size="9" fill="#ff7a7a" text-anchor="middle" font-family="Inter,sans-serif">poisoned update</text>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">federated rounds, drift monitoring</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2021 &ndash; 2022</span><span class="status">PhD research</span></div>
+              <h3>Adversarial-Resilient Federated IDS</h3>
+              <p class="role">PhD research prototype</p>
+              <ul class="bullets">
+                <li>Federated intrusion-detection prototype tested against data poisoning and concept drift.</li>
+                <li>Robust aggregation and drift-detection defences, with reproducible evaluation scripts used in the thesis.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Flower</span><span class="chip">Docker</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/adversarial-resilient-federated-ids" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Bar chart with padlock, representing secure banking tooling">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <g fill="#7aa7ff" fill-opacity="0.85">
+                <rect x="40" y="110" width="26" height="50" rx="3"/>
+                <rect x="78" y="90" width="26" height="70" rx="3"/>
+                <rect x="116" y="100" width="26" height="60" rx="3"/>
+                <rect x="154" y="70" width="26" height="90" rx="3" fill="#5fd3c5"/>
+                <rect x="192" y="82" width="26" height="78" rx="3"/>
+              </g>
+              <line x1="30" y1="160" x2="230" y2="160" stroke="#9aa6bf" stroke-opacity="0.4"/>
+              <rect x="246" y="62" width="34" height="28" rx="5" fill="none" stroke="#5fd3c5" stroke-width="3"/>
+              <path d="M252 62 V52 a11 11 0 0 1 22 0 V62" fill="none" stroke="#5fd3c5" stroke-width="3"/>
+              <circle cx="263" cy="75" r="3" fill="#5fd3c5"/>
+              <text x="16" y="28" font-size="11" fill="#e8edf7" font-family="Inter,sans-serif" font-weight="600">Role-based access &middot; audit log</text>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">security review and reporting</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2022 &ndash; 2024</span><span class="status">Internal tooling</span></div>
+              <h3>Secure Full-Stack Banking Tooling</h3>
+              <p class="role">Security review and reporting platform</p>
+              <ul class="bullets">
+                <li>Internal security-review and reporting tooling with role-based access control, audit logging and secure API design.</li>
+                <li>Automated code-scanning hooks and vulnerability-report triage for the information security team.</li>
+              </ul>
+              <div class="chips"><span class="chip">Django</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/secure-fullstack-banking-tooling" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Pipeline from code review to test generation">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <text x="26" y="58" font-size="34" fill="#5fd3c5" font-family="JetBrains Mono,monospace">&lt;/&gt;</text>
+              <g stroke="#5fd3c5" stroke-opacity="0.6" stroke-width="2" fill="none">
+                <path d="M96 90 H118"/><path d="M112 84 L118 90 L112 96"/>
+                <path d="M170 90 H192"/><path d="M186 84 L192 90 L186 96"/>
+              </g>
+              <rect x="20" y="72" width="76" height="36" rx="8" fill="#1d2f55"/>
+              <text x="58" y="94" font-size="10" text-anchor="middle" fill="#e8edf7" font-family="Inter,sans-serif">Review</text>
+              <rect x="120" y="72" width="50" height="36" rx="8" fill="#1d2f55"/>
+              <text x="145" y="94" font-size="9" text-anchor="middle" fill="#e8edf7" font-family="Inter,sans-serif">Edge cases</text>
+              <rect x="194" y="72" width="66" height="36" rx="8" fill="#7aa7ff"/>
+              <text x="227" y="94" font-size="10" text-anchor="middle" fill="#04101a" font-family="Inter,sans-serif" font-weight="700">Tests</text>
+              <text x="16" y="150" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">Flags risks models missed, then generates targeted tests</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2020 &ndash; 2021</span><span class="status">Engineering</span></div>
+              <h3>AI Code-Review and Test-Generation Pipeline</h3>
+              <p class="role">Edge-case and risk review for AI-written code</p>
+              <ul class="bullets">
+                <li>Reviews AI-written code for edge cases, concurrency, error handling and unnecessary complexity, then generates targeted tests.</li>
+                <li>Flagged production risks missed by models, including scale and running-cost concerns.</li>
+              </ul>
+              <div class="chips"><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">GitHub Actions</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/ai-code-review-test-generation-pipeline" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Lightweight IoT devices connected to a hub">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <g stroke="#5fd3c5" stroke-opacity="0.5" stroke-width="1.5">
+                <line x1="160" y1="92" x2="76" y2="62"/><line x1="160" y1="92" x2="244" y2="62"/><line x1="160" y1="92" x2="160" y2="30"/>
+              </g>
+              <circle cx="160" cy="92" r="14" fill="#7aa7ff"/>
+              <g>
+                <rect x="58" y="92" width="36" height="26" rx="4" fill="#1d2f55" stroke="#5fd3c5" stroke-width="1.5"/>
+                <rect x="226" y="92" width="36" height="26" rx="4" fill="#1d2f55" stroke="#5fd3c5" stroke-width="1.5"/>
+                <rect x="142" y="134" width="36" height="26" rx="4" fill="#1d2f55" stroke="#5fd3c5" stroke-width="1.5"/>
+              </g>
+              <path d="M258 118 a14 14 0 0 1 0 -20" fill="none" stroke="#5fd3c5" stroke-width="1.5"/>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">resource-constrained devices, real-time anomaly scores</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2016 &ndash; 2017</span><span class="status">MSc prototype</span></div>
+              <h3>IoT Intrusion Detection with Federated Learning</h3>
+              <p class="role">MSc prototype for resource-constrained devices</p>
+              <ul class="bullets">
+                <li>Developed a lightweight federated IDS for resource-constrained IoT devices.</li>
+                <li>Compared machine-learning and deep-learning models for real-time anomaly detection, with privacy-preserving aggregation and reproducible benchmarks.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">Raspberry Pi</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/iot-intrusion-detection-federated-learning" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Incident timeline with a magnifier">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <line x1="30" y1="96" x2="290" y2="96" stroke="#9aa6bf" stroke-opacity="0.5" stroke-width="2"/>
+              <g fill="#5fd3c5">
+                <circle cx="50" cy="96" r="5"/><circle cx="110" cy="96" r="5"/><circle cx="170" cy="96" r="5"/><circle cx="230" cy="96" r="5"/>
+              </g>
+              <g stroke="#7aa7ff" stroke-width="1.5">
+                <line x1="50" y1="96" x2="50" y2="70"/><line x1="110" y1="96" x2="110" y2="124"/>
+                <line x1="170" y1="96" x2="170" y2="70"/><line x1="230" y1="96" x2="230" y2="124"/>
+              </g>
+              <circle cx="262" cy="46" r="16" fill="none" stroke="#5fd3c5" stroke-width="3"/>
+              <line x1="274" y1="58" x2="286" y2="70" stroke="#5fd3c5" stroke-width="3" stroke-linecap="round"/>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">logs, filesystems, metadata, disk artifacts</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2015 &ndash; 2016</span><span class="status">Field toolkit</span></div>
+              <h3>Digital Forensics and Linux Recovery Toolkit</h3>
+              <p class="role">Timeline reconstruction and recovery verification</p>
+              <ul class="bullets">
+                <li>Scripts that reconstruct incident timelines from logs, filesystems, metadata and disk artifacts.</li>
+                <li>Verifies recovery completeness, with reproducible crypto and protocol checks for TLS and PKI artifacts. Used in USAID Kenya incident-response engagements.</li>
+              </ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Sleuth Kit</span><span class="chip">Volatility</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/digital-forensics-linux-recovery-toolkit" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Cloud with a security shield and checks">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <path d="M96 118 H220 a26 26 0 0 0 0 -52 a36 36 0 0 0 -68 -6 a28 28 0 0 0 -56 14 a22 22 0 0 0 0 44 Z" fill="#1d2f55" stroke="#7aa7ff" stroke-width="2"/>
+              <path d="M262 52 l22 8 v16 c0 14 -10 24 -22 28 c-12 -4 -22 -14 -22 -28 v-16 Z" fill="#5fd3c5"/>
+              <path d="M252 70 l7 7 l13 -14" fill="none" stroke="#04101a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">baseline hardening and audit checks</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2017 &ndash; 2018</span><span class="status">Cloud security</span></div>
+              <h3>Enterprise Cloud Security Hardening Toolkit</h3>
+              <p class="role">Baseline hardening and audit scripts</p>
+              <ul class="bullets">
+                <li>Built baseline-hardening and audit scripts for Microsoft 365, Azure and Google Workspace environments.</li>
+                <li>Automated configuration checks, secure-default enforcement and reporting for enterprise customer deployments.</li>
+              </ul>
+              <div class="chips"><span class="chip">PowerShell</span><span class="chip">Python</span><span class="chip">Azure</span><span class="chip">Microsoft 365</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/enterprise-cloud-security-hardening-toolkit" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="An AI agent reading untrusted content with a warning">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <rect x="30" y="40" width="110" height="60" rx="12" fill="#1d2f55" stroke="#9aa6bf" stroke-opacity="0.5"/>
+              <text x="85" y="76" font-size="10" text-anchor="middle" fill="#e8edf7" font-family="Inter,sans-serif">Web page</text>
+              <path d="M150 70 H178" stroke="#ff7a7a" stroke-width="2"/>
+              <path d="M172 64 L180 70 L172 76" fill="none" stroke="#ff7a7a" stroke-width="2"/>
+              <rect x="186" y="40" width="104" height="60" rx="12" fill="#7aa7ff"/>
+              <text x="238" y="76" font-size="10" text-anchor="middle" fill="#04101a" font-family="Inter,sans-serif" font-weight="700">AI agent</text>
+              <path d="M262 110 l12 22 h-24 Z" fill="#ff7a7a"/>
+              <text x="262" y="128" font-size="11" text-anchor="middle" fill="#04101a" font-family="Inter,sans-serif" font-weight="700">!</text>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">scoring how agents resist injected instructions</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2026</span><span class="status">Early stage</span></div>
+              <h3>Prompt-Injection Evaluation Harness</h3>
+              <p class="role">AI agent security evaluation</p>
+              <ul class="bullets">
+                <li>Test harness for measuring how AI agents respond to instructions injected through web pages, documents and tool outputs.</li>
+                <li>Aims for repeatable scoring, so that defences can be compared across models and versions.</li>
+              </ul>
+              <div class="chips blue"><span class="chip blue">AI evaluation</span><span class="chip blue">Agent security</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/prompt-injection-evaluation-harness" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Mobile phone with transaction rows, one flagged">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <rect x="112" y="18" width="96" height="144" rx="14" fill="#1d2f55" stroke="#5fd3c5" stroke-width="2"/>
+              <rect x="122" y="34" width="76" height="112" rx="4" fill="#0b1630"/>
+              <g fill="#5fd3c5" fill-opacity="0.8">
+                <rect x="130" y="46" width="60" height="10" rx="3"/><rect x="130" y="66" width="60" height="10" rx="3"/>
+                <rect x="130" y="86" width="60" height="10" rx="3"/><rect x="130" y="106" width="60" height="10" rx="3"/>
+              </g>
+              <rect x="130" y="124" width="60" height="10" rx="3" fill="#ff7a7a"/>
+              <text x="60" y="80" font-size="10" fill="#e8edf7" font-family="Inter,sans-serif" text-anchor="middle">Flagged</text>
+              <text x="60" y="96" font-size="10" fill="#ff7a7a" font-family="Inter,sans-serif" text-anchor="middle" font-weight="700">review</text>
+              <line x1="112" y1="129" x2="84" y2="100" stroke="#ff7a7a" stroke-opacity="0.6" stroke-dasharray="3 3"/>
+              <text x="16" y="168" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">transaction-level fraud detection</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2026</span><span class="status">Early stage</span></div>
+              <h3>Mobile-Money Fraud Detection (Kenya)</h3>
+              <p class="role">Fraud detection on mobile-money transaction data</p>
+              <ul class="bullets">
+                <li>Works on fraud detection for mobile-money transactions in the Kenyan context.</li>
+                <li>Focuses on reproducible evaluation of detection models on transaction-level data.</li>
+              </ul>
+              <div class="chips blue"><span class="chip blue">Fraud detection</span><span class="chip blue">Mobile money</span><span class="chip blue">Kenya</span></div>
+              <div class="links"><a href="https://github.com/dr-jeremiahkiiru/mobile-money-fraud-detection-kenya" target="_blank" rel="noopener">Repository &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Code window with passing test checks">
+              <rect width="320" height="180" fill="#0b1630"/>
+              <rect x="30" y="22" width="260" height="136" rx="10" fill="#121d36" stroke="#9aa6bf" stroke-opacity="0.35"/>
+              <circle cx="46" cy="36" r="4" fill="#ff7a7a"/><circle cx="60" cy="36" r="4" fill="#ffd166"/><circle cx="74" cy="36" r="4" fill="#5fd3c5"/>
+              <g fill="#7aa7ff" fill-opacity="0.7">
+                <rect x="46" y="56" width="120" height="8" rx="3"/><rect x="58" y="72" width="150" height="8" rx="3"/>
+                <rect x="58" y="88" width="110" height="8" rx="3"/><rect x="46" y="104" width="80" height="8" rx="3"/>
+              </g>
+              <g fill="#5fd3c5">
+                <circle cx="246" cy="62" r="7"/><circle cx="246" cy="92" r="7"/><circle cx="246" cy="122" r="7"/>
+              </g>
+              <path d="M242 62 l3 3 l6 -6 M242 92 l3 3 l6 -6 M242 122 l3 3 l6 -6" fill="none" stroke="#04101a" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="16" y="172" font-size="9" fill="#9aa6bf" font-family="Inter,sans-serif">rubric-scored tests, reproducible runs</text>
+            </svg>
+            <div class="proj-body">
+              <div class="proj-meta"><span class="year">2026</span><span class="status">Early stage</span></div>
+              <h3>Contamination-Resistant Coding Evaluations</h3>
+              <p class="role">Coding benchmarks designed to resist training-data leakage</p>
+              <ul class="bullets">
+                <li>Designs coding evaluations that are harder for models to score well on through memorised training data.</li>
+                <li>Emphasises reproducible tests, clear scoring rubrics and documented evaluation methods.</li>
+              </ul>
+              <div class="chips blue"><span class="chip blue">AI evaluation</span><span class="chip blue">Benchmarks</span></div>
+              <div class="links"><span class="muted">Repository in preparation</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PREPRINTS -->
+    <section id="preprints" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">05</span><h2>Preprints</h2></div>
+        <p class="sec-sub">Working drafts in the form of systematic reviews. Each one synthesises recent work and offers a checklist that practitioners can apply. Full text is available on request.</p>
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="tag">Systematic review &middot; 2026</span>
+            <h3>Reconstructing What an LLM Agent Did</h3>
+            <p>Four evidence requirements an investigator needs to reconstruct an agent's actions in an incident, with a checklist for logging designs.</p>
+            <ul class="bullets">
+              <li>Action, context, authority and integrity requirements.</li>
+              <li>Mapped to recent agent forensics and auditability work.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Systematic review &middot; 2026</span>
+            <h3>Contamination, Shortcuts and Judges</h3>
+            <p>How training-data contamination, benchmark shortcuts and LLM-judge bias undermine security evaluations, with a reporting checklist.</p>
+            <ul class="bullets">
+              <li>Reviews CyberSecEval 2, CTIBench and contamination surveys.</li>
+              <li>Ten-item checklist for security benchmark reports.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Systematic review &middot; 2026</span>
+            <h3>Federated Intrusion Detection Under Byzantine Clients and Drift</h3>
+            <p>Threats to federated intrusion detection (poisoning, sybils, backdoors and benign drift), the defences for each, and five open problems.</p>
+            <ul class="bullets">
+              <li>Covers robust aggregation, model replacement and drift adaptation.</li>
+              <li>Eight-item evaluation checklist.</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Systematic review &middot; 2026</span>
+            <h3>Trust Without Verification: Tool Poisoning in the Model Context Protocol</h3>
+            <p>How tool descriptions, schemas and rug pulls let a malicious or altered server steer an agent, which defences cover which attack classes, and what remains open.</p>
+            <ul class="bullets">
+              <li>Six-class taxonomy of attacks by protocol entry point.</li>
+              <li>Client and server checklists for MCP deployments.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOFTWARE -->
+    <section id="software" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Software</h2></div>
+        <p class="sec-sub">Public repositories on GitHub, each with a README describing the project.</p>
+        <div class="repo-grid">
+          <div class="repo reveal"><div><h4>Adversarial-Resilient Federated IDS</h4><p>2021 &ndash; 2022 &middot; PhD research prototype</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/adversarial-resilient-federated-ids" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>Secure Full-Stack Banking Tooling</h4><p>2022 &ndash; 2024 &middot; Security review and reporting</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/secure-fullstack-banking-tooling" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>AI Code-Review and Test-Generation Pipeline</h4><p>2020 &ndash; 2021 &middot; Edge-case review and test generation</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/ai-code-review-test-generation-pipeline" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>IoT Intrusion Detection with Federated Learning</h4><p>2016 &ndash; 2017 &middot; MSc prototype</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/iot-intrusion-detection-federated-learning" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>Digital Forensics and Linux Recovery Toolkit</h4><p>2015 &ndash; 2016 &middot; Timelines and recovery checks</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/digital-forensics-linux-recovery-toolkit" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>Enterprise Cloud Security Hardening Toolkit</h4><p>2017 &ndash; 2018 &middot; Hardening and audit scripts</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/enterprise-cloud-security-hardening-toolkit" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>Prompt-Injection Evaluation Harness</h4><p>2026 &middot; Early stage</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/prompt-injection-evaluation-harness" target="_blank" rel="noopener">Open &rarr;</a></div>
+          <div class="repo reveal"><div><h4>Mobile-Money Fraud Detection (Kenya)</h4><p>2026 &middot; Early stage</p></div><a class="go" href="https://github.com/dr-jeremiahkiiru/mobile-money-fraud-detection-kenya" target="_blank" rel="noopener">Open &rarr;</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">07</span><h2>Experience</h2></div>
+        <p class="sec-sub">Ten years across university teaching, banking, telecommunications, enterprise cloud and digital forensics.</p>
+        <div class="timeline">
+
+          <article class="card job reveal">
+            <div class="job-top"><span class="org">University of Nairobi</span><span class="dates">Sep 2025 &ndash; Present</span></div>
+            <h3>Lecturer, Cybersecurity &amp; Computer Science</h3>
+            <p class="where">Nairobi, Kenya</p>
+            <ul class="bullets">
+              <li>Teach MSc and BSc courses including Computer Forensics, Cyber Security, and Computing Systems Security.</li>
+              <li>Supervise student research projects, reviewing and evaluating technical work with structured feedback.</li>
+              <li>Mentor early-career practitioners in security fundamentals, Python programming, and incident analysis.</li>
+              <li>Author graduate-level engineering problems with reference solutions, constraints, and failure-mode analyses.</li>
+              <li>Contribute to the university's Cybersecurity and Data Privacy initiative.</li>
+            </ul>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top"><span class="org">Equity Bank Kenya</span><span class="dates">Mar 2021 &ndash; Aug 2025</span></div>
+            <h3>Senior Information Security &amp; Software Engineer</h3>
+            <p class="where">Nairobi, Kenya</p>
+            <ul class="bullets">
+              <li>Built and maintained secure microservice backends and internal tooling in Python (Django and Flask) and JavaScript, using relational and NoSQL databases.</li>
+              <li>Reviewed application code against the OWASP Top 10 for security and correctness, and aligned control checks with ISO 27001 and NIST CSF.</li>
+              <li>Served as senior QC reviewer for a pod of junior analysts, scoring a defined sample per cycle against the rubric and tracking quality trends.</li>
+              <li>Ran calibration sessions to keep labelling of complex cybersecurity cases consistent across the team.</li>
+              <li>Ran SOC workflows and investigated security incidents using SIEM, log analysis, and forensic reconstruction, linking each conclusion to evidence.</li>
+            </ul>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top"><span class="org">Safaricom PLC</span><span class="dates">Jun 2018 &ndash; Feb 2021</span></div>
+            <h3>Cybersecurity Assurance &amp; Full-Stack Engineer</h3>
+            <p class="where">Nairobi, Kenya</p>
+            <ul class="bullets">
+              <li>Conducted penetration testing with Burp Suite, Nmap, and Wireshark, plus vulnerability assessments and threat modelling against MITRE ATT&amp;CK across web, cloud, and network environments.</li>
+              <li>Developed full-stack security tooling in Python, Java, Go, JavaScript, and TypeScript for internal assurance workflows.</li>
+              <li>Produced reproducible technical findings supported by code, system state, and logs for audit and incident response teams.</li>
+              <li>Authored hard engineering problems with reference solutions drawn from real production systems.</li>
+            </ul>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top"><span class="org">Microsoft (Regional Office)</span><span class="dates">Jan 2017 &ndash; May 2018</span></div>
+            <h3>Cloud &amp; AI Security Solutions Engineer</h3>
+            <p class="where">Nairobi, Kenya</p>
+            <ul class="bullets">
+              <li>Supported enterprise customers in securing Microsoft 365, Azure, and Google Workspace environments.</li>
+            </ul>
+          </article>
+
+          <article class="card job reveal">
+            <div class="job-top"><span class="org">USAID Kenya</span><span class="dates">Aug 2015 &ndash; Dec 2016</span></div>
+            <h3>Cybersecurity &amp; Digital Forensics Consultant</h3>
+            <p class="where">Nairobi, Kenya</p>
+            <ul class="bullets">
+              <li>Reconstructed incident timelines from logs, filesystems, metadata, and disk artifacts, connecting every conclusion to supporting evidence.</li>
+              <li>Analysed cryptographic implementations and protocols (TLS, PKI, symmetric and asymmetric ciphers) using reproducible offline methods and Ghidra for binary analysis.</li>
+              <li>Diagnosed and restored damaged Linux systems, verifying operational consistency and completeness after recovery.</li>
+              <li>Delivered capacity-building workshops on security fundamentals and digital forensics for partner organisations.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">08</span><h2>Skills</h2></div>
+        <p class="sec-sub">The tools and methods I use day to day, grouped by area.</p>
+        <div class="skill-grid">
+
+          <article class="card skill-card reveal">
+            <h3>Software Engineering &amp; Architecture</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Full-stack development, APIs and system design.</p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">Java</span><span class="chip">Go</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">Bash</span>
+              <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Django</span><span class="chip">Flask</span>
+              <span class="chip">REST and API design</span><span class="chip">Relational and NoSQL databases</span><span class="chip">Microservices</span><span class="chip">Modular architecture</span>
+              <span class="chip">Concurrency and error handling</span><span class="chip">Performance tuning</span><span class="chip">Test design</span><span class="chip">Code review</span><span class="chip">Git workflows</span><span class="chip">CI/CD</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Security &amp; Forensics</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Offensive testing, incident response and forensic analysis.</p>
+            <div class="chips">
+              <span class="chip">Penetration testing</span><span class="chip">Vulnerability assessment</span><span class="chip">Threat modelling</span>
+              <span class="chip">Incident response</span><span class="chip">SOC workflows</span><span class="chip">SIEM log analysis</span><span class="chip">Alert triage</span>
+              <span class="chip">Digital forensics</span><span class="chip">Timeline reconstruction</span><span class="chip">Evidence linkage</span>
+              <span class="chip">Cryptanalysis (TLS, PKI)</span><span class="chip">Linux recovery</span><span class="chip">Integrity verification</span>
+              <span class="chip">OWASP Top 10</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">ISO 27001</span><span class="chip">NIST CSF</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Cloud &amp; Enterprise Security</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Securing and hardening Microsoft and Google estates.</p>
+            <div class="chips">
+              <span class="chip">Microsoft 365</span><span class="chip">Azure</span><span class="chip">Google Workspace</span><span class="chip">PowerShell</span><span class="chip">Docker</span>
+              <span class="chip">Baseline hardening</span><span class="chip">Configuration auditing</span><span class="chip">Secure-default enforcement</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Research &amp; Machine Learning</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Model development and evaluation for security problems.</p>
+            <div class="chips">
+              <span class="chip">Federated learning</span><span class="chip">Adversarial ML</span><span class="chip">Data poisoning</span><span class="chip">Concept drift</span>
+              <span class="chip">PyTorch</span><span class="chip">Flower</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span>
+              <span class="chip">Reproducible evaluation</span><span class="chip">Benchmarking</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Teaching, Mentoring &amp; Quality Review</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Teaching, supervision and quality assurance of technical work.</p>
+            <div class="chips">
+              <span class="chip">Teaching computer forensics</span><span class="chip">Teaching cyber security</span><span class="chip">Graduate supervision</span>
+              <span class="chip">Structured feedback</span><span class="chip">Rubric design</span><span class="chip">Senior QC review</span>
+              <span class="chip">Calibration facilitation</span><span class="chip">Authoring engineering problems</span><span class="chip">Capacity-building workshops</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Tools &amp; Platforms</h3>
+            <p class="muted" style="margin-top:8px;font-size:0.95rem">Day-to-day tooling across testing, forensics and infrastructure.</p>
+            <div class="chips">
+              <span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Wireshark</span><span class="chip">Ghidra</span>
+              <span class="chip">Sleuth Kit</span><span class="chip">Volatility</span><span class="chip">SIEM platforms</span><span class="chip">Linux</span>
+              <span class="chip">Git</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Azure</span>
+              <span class="chip">Google Workspace</span><span class="chip">Microsoft 365</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">09</span><h2>Credentials</h2></div>
+        <p class="sec-sub">Professional certifications, with the issuing body and year.</p>
+        <div class="cert-grid">
+          <div class="cert reveal"><strong>CISSP</strong><span>ISC2 &middot; 2024</span></div>
+          <div class="cert reveal"><strong>CISM</strong><span>ISACA &middot; 2023</span></div>
+          <div class="cert reveal"><strong>CISA</strong><span>ISACA &middot; 2022</span></div>
+          <div class="cert reveal"><strong>CSSLP</strong><span>ISC2 &middot; 2023</span></div>
+          <div class="cert reveal"><strong>CEH</strong><span>EC-Council &middot; 2021</span></div>
+          <div class="cert reveal"><strong>CompTIA Security+</strong><span>CompTIA &middot; 2020</span></div>
+          <div class="cert reveal"><strong>AWS Security &ndash; Specialty (SCS-C03)</strong><span>AWS &middot; 2024</span></div>
+          <div class="cert reveal"><strong>ISTQB CT-AI</strong><span>ISTQB &middot; 2025</span></div>
+          <div class="cert reveal"><strong>CCSE (Certified Cybersecurity Software Engineer)</strong><span>NICCS &middot; 2022</span></div>
+          <div class="cert reveal"><strong>AZ-500 Azure Security Engineer Associate</strong><span>Microsoft &middot; 2019</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="block">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">10</span><h2>Education</h2></div>
+        <div class="edu-grid">
+          <article class="card edu reveal">
+            <span class="years">2019 &ndash; 2022</span>
+            <h3>PhD, Computing</h3>
+            <p class="school">The Cooperative University of Kenya</p>
+            <p class="thesis"><strong>Thesis:</strong> Resilient Intrusion Detection Under Concept Drift and Data Poisoning in Federated Learning</p>
+          </article>
+          <article class="card edu reveal">
+            <span class="years">2015 &ndash; 2017</span>
+            <h3>MSc, Computer Science</h3>
+            <p class="thesis"><strong>Dissertation:</strong> Secure Federated Learning Framework for Privacy-Preserving Intrusion Detection</p>
+          </article>
+          <article class="card edu reveal">
+            <span class="years">2011 &ndash; 2014</span>
+            <h3>BSc, Computer Science</h3>
+            <p class="thesis">Undergraduate degree in computer science.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk about AI evaluation, security and engineering work</h2>
+          <p class="lead">Open to conversations about AI evaluation and task design, cybersecurity and digital forensics, software engineering, and university teaching or supervision.</p>
+
+          <div class="contact-tiles">
+            <a class="tile" href="https://github.com/dr-jeremiahkiiru" target="_blank" rel="noopener">
+              <small>GitHub</small>
+              <strong>github.com/dr-jeremiahkiiru</strong>
+              <em>Code, projects and READMEs</em>
+            </a>
+            <a class="tile" href="https://orcid.org/0009-0007-6520-082X" target="_blank" rel="noopener">
+              <small>ORCID</small>
+              <strong>0009-0007-6520-082X</strong>
+              <em>Research record and works</em>
+            </a>
+            <a class="tile" href="Jeremiah_Kiiru_CV.pdf" download>
+              <small>Curriculum vitae</small>
+              <strong>Download the PDF</strong>
+              <em>Full resume, three pages</em>
+            </a>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="Jeremiah_Kiiru_CV.pdf" download>Download CV</a>
+            <a class="btn" href="https://github.com/dr-jeremiahkiiru" target="_blank" rel="noopener">View GitHub</a>
+          </div>
+          <p class="contact-foot">Based in Nairobi, Kenya. Referees are available on request.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span id="year"></span> Dr. Jeremiah Kiiru</span>
+      <span>Built and hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reading progress bar
+    const bar = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop) / Math.max(1, h.scrollHeight - h.clientHeight);
+      bar.style.width = (pct * 100).toFixed(2) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll (content is visible even if this never runs)
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
